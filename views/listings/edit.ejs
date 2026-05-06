@@ -1,0 +1,115 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+
+        <h3 class="mb-4">Edit Your Listing</h3>
+
+        <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+
+            <!-- Title -->
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input name="listing[title]" 
+                       value="<%= listing.title %>" 
+                       type="text" 
+                       class="form-control" 
+                       required
+                />
+                <div class="valid-feedback">
+                    Title looks good!
+                </div>
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="listing[description]" 
+                          class="form-control" required><%= listing.description %></textarea>
+                <div class="valid-feedback">
+                    Description looks good!
+                </div>
+                <div class="invalid-feedback">
+                    Please enter a description.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                Original Listing Image<br/>
+                <img src="<%= originalImageUrl %>"/>
+            </div>
+
+            <!-- Image URL -->
+            <div class="mb-3">
+                <label class="form-label">Upload Image</label>
+                <input name="listing[image]"  
+                       class="form-control" 
+                       type="file"
+                />
+            </div>
+
+            <!-- Price + Country (fixed grid) -->
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="form-label">Price</label>
+                    <input name="listing[price]" 
+                           value="<%= listing.price %>" 
+                           class="form-control" 
+                           type="number"
+                           required
+                    />
+                    <div class="valid-feedback">
+                        Price defined!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please enter price.
+                    </div>
+                </div>
+
+                <div class="mb-3 col-md-6">
+                    <label class="form-label">Country</label>
+                    <input name="listing[country]" 
+                           value="<%= listing.country %>" 
+                           class="form-control" 
+                           type="text"
+                           required
+                    />
+                    <div class="valid-feedback">
+                        Country is valid!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please enter a country.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input name="listing[location]" 
+                       value="<%= listing.location %>" 
+                       class="form-control" 
+                       type="text"
+                       required
+                />
+                <div class="valid-feedback">
+                    Location is valid!
+                </div>
+                <div class="invalid-feedback">
+                    Please enter a location.
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+                <button class="btn btn-dark edit-btn mt-3">Update</button>
+                <a href="/listings/<%= listing._id %>" class="btn btn-secondary mt-3">Cancel</a>
+            </div>
+            <br><br>
+        </form>
+
+    </div>
+</div>
